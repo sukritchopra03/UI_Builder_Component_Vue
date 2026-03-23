@@ -18,9 +18,7 @@ This project is a Vue + Vite app compatible with Node 18.20.x.
 
 ## Behavior
 
-- `App.jsx` contains a button that opens a full-screen overlay.
-- The overlay has a grey blurred background and a top slider.
-- Slider `0` shows a small oval chatbox where HTML can be pasted.
-- Slider `1` shows a full preview of the HTML via an iframe.
-- Returning slider back to `0` preserves the typed HTML input.
-- The overlay itself supports scrolling.
+- The app automatically discovers HTML files in the `html` folder.
+- A dropdown lists all available HTML files.
+- Selecting a file renders its live UI in a large preview panel.
+- `LivePreview` is registered globally and can be reused anywhere in the app.

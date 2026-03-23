@@ -1,0 +1,446 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>FA Report: C241245001 - Wire Bond Lift in QFN</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --st-navy: #03234b;
+        --st-cyan: #00a3e0;
+        --bg-light: #f4f7fa;
+        --text-main: #2c3e50;
+        --danger: #e74c3c;
+        --warning: #f39c12;
+        --success: #27ae60;
+        --border: #dcdde1;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-light);
+        color: var(--text-main);
+      }
+
+      .dashboard-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 240px;
+        background: var(--st-navy);
+        color: white;
+        padding: 2rem 1rem;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        height: 100vh;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.2rem;
+        margin-bottom: 3rem;
+      }
+
+      .st-logo {
+        background: var(--st-cyan);
+        padding: 5px 8px;
+        border-radius: 4px;
+        font-size: 0.9rem;
+      }
+
+      .nav-item {
+        background: transparent;
+        border: none;
+        color: #a4b0be;
+        text-align: left;
+        padding: 12px 15px;
+        width: 100%;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: 0.3s;
+        font-weight: 500;
+        margin-bottom: 5px;
+      }
+
+      .nav-item:hover,
+      .nav-item.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      .confidential-tag {
+        margin-top: auto;
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        opacity: 0.5;
+        text-align: center;
+        border: 1px solid white;
+        padding: 5px;
+      }
+
+      /* Main Content */
+      .content {
+        margin-left: 240px;
+        flex: 1;
+        padding: 2rem 3rem;
+      }
+
+      .top-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 1.5rem;
+      }
+
+      .top-header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: var(--st-navy);
+      }
+
+      .top-header p {
+        margin: 5px 0 0 0;
+        color: #7f8c8d;
+      }
+
+      .status-pill {
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .status-pill.warning {
+        background: #fef9e7;
+        color: var(--warning);
+        border: 1px solid var(--warning);
+      }
+
+      .status-pill.success {
+        background: #e8f8f2;
+        color: var(--success);
+        border: 1px solid var(--success);
+      }
+
+      /* Grid & Cards */
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        border: 1px solid var(--border);
+      }
+
+      .stat-card label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: #95a5a6;
+        font-weight: 700;
+      }
+
+      .stat-card .value {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-top: 8px;
+        color: var(--st-navy);
+      }
+
+      .text-danger { color: var(--danger) !important; }
+
+      .info-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        border-left: 5px solid var(--st-cyan);
+      }
+
+      /* Section control */
+      .report-section {
+        display: none;
+        animation: fadeIn 0.4s ease;
+      }
+
+      .report-section.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Root Cause Banner */
+      .root-cause-banner {
+        background: #fff5f5;
+        border: 1px solid #feb2b2;
+        padding: 1.5rem;
+        border-radius: 12px;
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+      }
+
+      .root-cause-banner .icon {
+        font-size: 2rem;
+      }
+
+      /* Action Tracker */
+      .action-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 1rem;
+      }
+
+      .action-row {
+        background: white;
+        padding: 1.2rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+
+      .action-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .action-title {
+        font-weight: 600;
+      }
+
+      .action-due {
+        font-size: 0.8rem;
+        color: #95a5a6;
+      }
+
+      .progress-container {
+        background: #ecf0f1;
+        height: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        background: var(--st-cyan);
+        height: 100%;
+        color: white;
+        font-size: 0.7rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: width 1s ease-in-out;
+      }
+
+      .progress-bar.complete {
+        background: var(--success);
+      }
+
+      .progress-bar.pending {
+        background: #bdc3c7;
+      }
+
+      .mt-20 { margin-top: 20px; }
+
+      .tech-specs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .spec-item {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        border-top: 4px solid var(--st-navy);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="st-logo">ST</div>
+          <span>ALFRED FA</span>
+        </div>
+        <nav>
+          <button class="nav-item active" onclick="showSection('summary')">Executive Summary</button>
+          <button class="nav-item" onclick="showSection('analysis')">Technical Analysis</button>
+          <button class="nav-item" onclick="showSection('rootcause')">Root Cause</button>
+          <button class="nav-item" onclick="showSection('actions')">CAPA Tracker</button>
+        </nav>
+        <div class="confidential-tag">CONFIDENTIAL</div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <header class="top-header">
+          <div class="header-meta">
+            <h1>FA Report: C241245001</h1>
+            <p>AUTOMOTIVE OEM • QFN Package Wire Bond Lift</p>
+          </div>
+          <div class="status-pill success">Actions Implemented</div>
+        </header>
+
+        <!-- Section: Summary -->
+        <section id="summary" class="report-section active">
+          <div class="grid-3">
+            <div class="stat-card">
+              <label>Customer</label>
+              <div class="value">Automotive Tier-1</div>
+            </div>
+            <div class="stat-card">
+              <label>Failure Mode</label>
+              <div class="value text-danger">Open on VDD Bond</div>
+            </div>
+            <div class="stat-card">
+              <label>Package</label>
+              <div class="value">QFN32 5x5</div>
+            </div>
+          </div>
+
+          <div class="info-card mt-20">
+            <h3>Incident Overview</h3>
+            <p>
+              A functional failure was reported on a QFN32 device during end-of-line testing at the customer. 
+              Failure analysis revealed a lifted wire bond on the VDD pad, causing intermittent open failure 
+              under thermal cycling.
+            </p>
+          </div>
+        </section>
+
+        <!-- Section: Analysis -->
+        <section id="analysis" class="report-section">
+          <div class="tech-specs">
+            <div class="spec-item">
+              <h4>Electric Test & OBIRCH</h4>
+              <p>Localized open failure between lead frame VDD and die pad. No other shorts detected.</p>
+            </div>
+            <div class="spec-item">
+              <h4>Decapsulation & Visual</h4>
+              <p>Partial lift of 25 μm Au wire from the die pad, with heel crack visible at the pad interface.</p>
+            </div>
+            <div class="spec-item">
+              <h4>Cross-Section & SEM</h4>
+              <p>Intermetallic formation incomplete at bond interface. Presence of voids and contamination traces.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Root Cause -->
+        <section id="rootcause" class="report-section">
+          <div class="root-cause-banner">
+            <div class="icon">⚠️</div>
+            <div>
+              <h3>Primary Root Cause</h3>
+              <p>
+                Sub-optimal bonding parameters during wire bonding on the affected lot resulted in insufficient 
+                intermetallic growth and weak adhesion at the die pad interface. This weak bond lifted during 
+                customer thermal cycling.
+              </p>
+              <h4>Contributing Factors</h4>
+              <ul>
+                <li>Bonding force slightly below target window for VDD pads.</li>
+                <li>Pad surface condition not verified after aluminum sputter maintenance.</li>
+                <li>Inadequate sampling frequency on bond pull test for engineering lots.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Actions -->
+        <section id="actions" class="report-section">
+          <h3>CAPA Status Tracker</h3>
+          <div class="action-list">
+            <div class="action-row">
+              <div class="action-info">
+                <span class="action-title">Re-tune Bonding Parameters (Force/Ultrasonic/Time)</span>
+                <span class="action-due">Completed</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar complete" style="width: 100%">100%</div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <div class="action-info">
+                <span class="action-title">Enhanced Bond Pull Sampling Plan</span>
+                <span class="action-due">Due: May 31, 2024</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 60%">60%</div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <div class="action-info">
+                <span class="action-title">Pad Surface Cleanliness Check After Sputter Maintenance</span>
+                <span class="action-due">Ongoing</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 40%">40%</div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <div class="action-info">
+                <span class="action-title">Training: Bonding Window Control for Engineering Lots</span>
+                <span class="action-due">Due: June 15, 2024</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar pending" style="width: 15%">15%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      function showSection(sectionId) {
+        // Update nav buttons
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.classList.remove('active');
+        });
+
+        if (sectionId === 'summary') {
+          document.querySelectorAll('.nav-item')[0].classList.add('active');
+        } else if (sectionId === 'analysis') {
+          document.querySelectorAll('.nav-item')[1].classList.add('active');
+        } else if (sectionId === 'rootcause') {
+          document.querySelectorAll('.nav-item')[2].classList.add('active');
+        } else if (sectionId === 'actions') {
+          document.querySelectorAll('.nav-item')[3].classList.add('active');
+        }
+
+        // Update sections
+        document.querySelectorAll('.report-section').forEach(sec => {
+          sec.classList.remove('active');
+        });
+        const target = document.getElementById(sectionId);
+        if (target) target.classList.add('active');
+      }
+    </script>
+  </body>
+</html>
